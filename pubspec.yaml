@@ -1,0 +1,49 @@
+name: foodrecepies
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  google_fonts: ^7.0.0
+  flutter_riverpod: ^3.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/masaladosa.jpg
+    - assets/Chicken Salad Sandwich.jpg
+    - assets/cholebhature.jpg
+    - assets/Croissant.jpg
+    - assets/dhokla.jpg
+    - assets/Falafel.jpg
+    - assets/French Fries.jpg
+    - assets/GajarHalwa.jpg
+    - assets/Hamburger.jpg
+    - assets/Hyderabadi Biryani.jpg
+    - assets/Kimchi Fried Rice.jpg
+    - assets/Kung Pao Chicken.jpg
+    - assets/Margherita Pizza.jpg
+    - assets/Moussaka.jpg
+    - assets/Pad Thai.jpg
+    - assets/Paella.jpg
+    - assets/Pancakes.jpg
+    - assets/pannerbuttermasala.jpg
+    - assets/Pasta.jpg
+    - assets/Pho.jpg
+    - assets/Steak.jpg
+    - assets/Sushi.jpg
+    - assets/Tacos.jpg
+    - assets/Dhal.jpg
