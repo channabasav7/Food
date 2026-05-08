@@ -3,8 +3,15 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:foodrecepies/Screens/Homescreen.dart';
 
-class LandingPage extends StatelessWidget {
+class LandingPage extends StatefulWidget {
   const LandingPage({super.key});
+
+  @override
+  State<LandingPage> createState() => _LandingPageState();
+}
+
+class _LandingPageState extends State<LandingPage> {
+  bool _animate = false;
 
   void _enterApp(BuildContext context) {
     Navigator.of(context).pushReplacement(
@@ -12,6 +19,18 @@ class LandingPage extends StatelessWidget {
         builder: (context) => const Homescreen(),
       ),
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() {
+          _animate = true;
+        });
+      }
+    });
   }
 
   @override
@@ -27,106 +46,120 @@ class LandingPage extends StatelessWidget {
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.easeOutCubic,
+                opacity: _animate ? 1 : 0,
+                child: AnimatedSlide(
+                  duration: const Duration(milliseconds: 700),
+                  curve: Curves.easeOutCubic,
+                  offset: _animate ? Offset.zero : const Offset(0, 0.08),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _Badge(
-                        label: 'Fresh & Warm',
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const _BrandMark(),
+                          IconButton(
+                            onPressed: () => _enterApp(context),
+                            icon: const Icon(Icons.arrow_forward_rounded),
+                            color: Colors.white,
+                            tooltip: 'Skip',
+                          ),
+                        ],
                       ),
-                      IconButton(
+                      const SizedBox(height: 18),
+                      Text(
+                        'Cook something\n'
+                        'worth sharing.',
+                        style:
+                            Theme.of(context).textTheme.displaySmall?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.1,
+                                  letterSpacing: -0.5,
+                                  fontSize: isSmall ? 34 : 40,
+                                ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Discover bold flavors, quick meals, and cozy classics. Curated recipes\n'
+                        'that make every day feel like a special dinner.',
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: Colors.white.withOpacity(0.84),
+                              fontSize: isSmall ? 14 : 16,
+                              height: 1.5,
+                            ),
+                      ),
+                      const SizedBox(height: 20),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: const [
+                          _FeaturePill(
+                            icon: Icons.auto_awesome_rounded,
+                            label: 'Chef curated',
+                          ),
+                          _FeaturePill(
+                            icon: Icons.ramen_dining_rounded,
+                            label: 'Global flavors',
+                          ),
+                          _FeaturePill(
+                            icon: Icons.local_dining_rounded,
+                            label: 'Cozy classics',
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      _HeroCard(
+                        imagePath: 'assets/Hyderabadi Biryani.jpg',
+                        title: 'Hyderabadi Biryani',
+                        subtitle: 'Slow-cooked, aromatic, unforgettable.',
+                      ),
+                      const SizedBox(height: 24),
+                      _InfoRow(
+                        icon: Icons.timer_rounded,
+                        title: '30-min meals',
+                        subtitle: 'Fast recipes for busy days.',
+                      ),
+                      const SizedBox(height: 14),
+                      _InfoRow(
+                        icon: Icons.local_fire_department_rounded,
+                        title: 'Warm flavors',
+                        subtitle: 'Spice-forward, comfort-ready.',
+                      ),
+                      const SizedBox(height: 14),
+                      _InfoRow(
+                        icon: Icons.eco_rounded,
+                        title: 'Fresh picks',
+                        subtitle: 'Seasonal, balanced, nourishing.',
+                      ),
+                      const SizedBox(height: 28),
+                      _GradientButton(
+                        label: 'Start Cooking',
                         onPressed: () => _enterApp(context),
-                        icon: const Icon(Icons.arrow_forward_rounded),
-                        color: Colors.white,
-                        tooltip: 'Skip',
+                      ),
+                      const SizedBox(height: 12),
+                      Center(
+                        child: Text(
+                          'Personalized picks, saved favorites, zero fuss.',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: Colors.white.withOpacity(0.7),
+                              ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Center(
+                        child: TextButton(
+                          onPressed: () => _enterApp(context),
+                          child: const Text('Explore categories'),
+                        ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 18),
-                  Text(
-                    'Cook something\n'
-                    'worth sharing.',
-                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                          height: 1.1,
-                          letterSpacing: -0.5,
-                          fontSize: isSmall ? 34 : 40,
-                        ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Discover bold flavors, quick meals, and cozy classics. Curated recipes\n'
-                    'that make every day feel like a special dinner.',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: Colors.white.withOpacity(0.84),
-                          fontSize: isSmall ? 14 : 16,
-                          height: 1.5,
-                        ),
-                  ),
-                  const SizedBox(height: 28),
-                  _HeroCard(
-                    imagePath: 'assets/Hyderabadi Biryani.jpg',
-                    title: 'Hyderabadi Biryani',
-                    subtitle: 'Slow-cooked, aromatic, unforgettable.',
-                  ),
-                  const SizedBox(height: 24),
-                  _InfoRow(
-                    icon: Icons.timer_rounded,
-                    title: '30-min meals',
-                    subtitle: 'Fast recipes for busy days.',
-                  ),
-                  const SizedBox(height: 14),
-                  _InfoRow(
-                    icon: Icons.local_fire_department_rounded,
-                    title: 'Warm flavors',
-                    subtitle: 'Spice-forward, comfort-ready.',
-                  ),
-                  const SizedBox(height: 14),
-                  _InfoRow(
-                    icon: Icons.eco_rounded,
-                    title: 'Fresh picks',
-                    subtitle: 'Seasonal, balanced, nourishing.',
-                  ),
-                  const SizedBox(height: 30),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: () => _enterApp(context),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFE86B3A),
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 16,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                      ),
-                      child: Text(
-                        'Start Cooking',
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.3,
-                            ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Center(
-                    child: Text(
-                      'Personalized picks, saved favorites, zero fuss.',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: Colors.white.withOpacity(0.7),
-                          ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
@@ -236,6 +269,84 @@ class _Badge extends StatelessWidget {
   }
 }
 
+class _BrandMark extends StatelessWidget {
+  const _BrandMark();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 42,
+          height: 42,
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.white.withOpacity(0.18)),
+          ),
+          child: const Icon(Icons.restaurant_menu_rounded,
+              color: Color(0xFFFFB08A)),
+        ),
+        const SizedBox(width: 10),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'TasteTrail',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+            Text(
+              'Warm kitchen picks',
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: Colors.white.withOpacity(0.65),
+                  ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _FeaturePill extends StatelessWidget {
+  const _FeaturePill({
+    required this.icon,
+    required this.label,
+  });
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.08),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: Colors.white.withOpacity(0.15)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: const Color(0xFFFFB08A)),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _HeroCard extends StatelessWidget {
   const _HeroCard({
     required this.imagePath,
@@ -277,6 +388,11 @@ class _HeroCard extends StatelessWidget {
             ),
           ),
           Positioned(
+            right: 16,
+            top: 16,
+            child: _Badge(label: 'Top pick'),
+          ),
+          Positioned(
             left: 20,
             bottom: 20,
             right: 20,
@@ -301,6 +417,58 @@ class _HeroCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _GradientButton extends StatelessWidget {
+  const _GradientButton({
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFFFF7A45),
+            Color(0xFFE2582D),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFFFF7A45).withOpacity(0.35),
+            blurRadius: 18,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(18),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Center(
+              child: Text(
+                label,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.3,
+                    ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
