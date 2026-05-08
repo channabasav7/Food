@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:foodrecepies/Screens/Homescreen.dart';
+import 'package:foodrecepies/Screens/landing_page.dart';
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
-import 'package:foodrecepies/Screens/mealsCategory.dart';
 
 class FoodCategory extends StatelessWidget {
   const FoodCategory({super.key});
@@ -17,7 +16,7 @@ class FoodCategory extends StatelessWidget {
         scaffoldBackgroundColor: Colors.black,
       ),
       debugShowCheckedModeBanner: false,
-      home: const Homescreen(),
+      home: const LandingPage(),
     );
   }
 }
